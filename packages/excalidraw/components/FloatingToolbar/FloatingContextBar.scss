@@ -1,0 +1,33 @@
+.excalidraw {
+  .floating-context-bar {
+    position: absolute;
+    transform: translate(
+      -50%,
+      -100%
+    ); /* Center horizontally and lift above coordinate */
+    z-index: var(--zIndex-layerUI);
+    pointer-events: auto;
+    animation: contextBarIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    &__content {
+      background: var(--island-bg-color);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--glass-radius);
+      padding: 8px;
+    }
+  }
+
+  @keyframes contextBarIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -90%) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -100%) scale(1);
+    }
+  }
+}

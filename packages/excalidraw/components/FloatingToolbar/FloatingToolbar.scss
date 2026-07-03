@@ -1,0 +1,70 @@
+@use "../../css/variables.module" as *;
+
+.excalidraw {
+  .floating-toolbar {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: var(--zIndex-layerUI);
+
+    background: var(--island-bg-color);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--glass-radius);
+    padding: 6px 12px;
+
+    &__drag-handle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      cursor: grab;
+      color: var(--icon-fill-color);
+      opacity: 0.35;
+      transition: opacity 0.15s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    &__content {
+      display: flex;
+      align-items: center;
+
+      .Island {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 0 !important;
+      }
+    }
+
+    &.is-dragging {
+      transition: none !important;
+    }
+
+    &.is-mobile {
+      position: relative;
+      left: 0;
+      transform: none;
+      background: none;
+      backdrop-filter: none;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+  }
+}
